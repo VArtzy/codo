@@ -1,0 +1,3 @@
+/Users/farrelnikoson/dev/cui/build/CMakeFiles/todo_app.dir
+/Users/farrelnikoson/dev/cui/build/CMakeFiles/edit_cache.dir
+/Users/farrelnikoson/dev/cui/build/CMakeFiles/rebuild_cache.dir
