@@ -1,6 +1,13 @@
 #include "gtk/gtkcssprovider.h"
 #include <gtk/gtk.h>
 
+void on_add_click(GtkWidget *widget, gpointer data) {
+    GtkWidget *entry = GTK_WIDGET(data);
+    const gchar *text = gtk_entry_get_text(GTK_ENTRY(entry));
+    g_print("New task: %s\n", text);
+    gtk_entry_set_text(GTK_ENTRY(entry), "");
+};
+
 int main(int argc, char *argv[]) {
     GtkWidget *window;
 
@@ -19,13 +26,21 @@ int main(int argc, char *argv[]) {
 
     GtkWidget *heading = gtk_label_new("Todo App");
     gtk_widget_set_name(heading, "heading");
-    gtk_box_pack_start(GTK_BOX(vbox), heading, FALSE, FALSE, 10);
 
     GtkWidget *add_button = gtk_button_new_with_label("Add");
     gtk_widget_set_name(add_button, "button");
+
+    GtkWidget *entry = gtk_entry_new();
+    gtk_widget_set_name(entry, "input");
+    gtk_entry_set_placeholder_text(GTK_ENTRY(entry), "Add a new task...");
+    const gchar *task = gtk_entry_get_text(GTK_ENTRY(entry));
+
+    gtk_box_pack_start(GTK_BOX(vbox), heading, FALSE, FALSE, 10);
+    gtk_box_pack_start(GTK_BOX(vbox), entry, FALSE, FALSE, 10);
     gtk_box_pack_start(GTK_BOX(vbox), add_button, FALSE, FALSE, 10);
     
     g_signal_connect(window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
+    g_signal_connect(add_button, "clicked", G_CALLBACK(on_add_click), entry);
 
     gtk_widget_show_all(window);
     gtk_main();
