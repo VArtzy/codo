@@ -28,6 +28,7 @@ void save_tasks() {
 
 void load_tasks() {
     FILE *f = fopen("tasks.txt", "r");
+    if (!f) return;
     while (fscanf(f, "%d|%255[^\n]\n", (int *)&tasks[task_count].done, tasks[task_count].text) == 2) {
         task_count++;
     }
