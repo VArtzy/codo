@@ -19,7 +19,7 @@ Task tasks[MAX_TASKS];
 int task_count = 0;
 
 void save_tasks() {
-    FILE *f = fopen("tasks.txt", "w");
+    FILE *f = fopen(".tasks", "w");
     for (int i = 0; i < task_count; i++) {
         fprintf(f, "%d|%s\n", tasks[i].done, tasks[i].text);
     }
@@ -27,7 +27,7 @@ void save_tasks() {
 }
 
 void load_tasks() {
-    FILE *f = fopen("tasks.txt", "r");
+    FILE *f = fopen(".tasks", "r");
     if (!f) return;
     while (fscanf(f, "%d|%255[^\n]\n", (int *)&tasks[task_count].done, tasks[task_count].text) == 2) {
         task_count++;
