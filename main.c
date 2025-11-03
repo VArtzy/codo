@@ -1,10 +1,27 @@
 #include "gtk/gtkcssprovider.h"
 #include <gtk/gtk.h>
+#include <string.h>
+
+#define MAX_TASKS 100
+
+typedef struct {
+    char text[256];
+    _Bool done;
+} Task;
+
+Task tasks[MAX_TASKS];
+int task_count = 0;
+
+void add_task(const char *text) {
+    strcpy(tasks[task_count].text, text);
+    tasks[task_count].done = FALSE;
+    task_count++;
+}
 
 void on_add_click(GtkWidget *widget, gpointer data) {
     GtkWidget *entry = GTK_WIDGET(data);
     const gchar *text = gtk_entry_get_text(GTK_ENTRY(entry));
-    g_print("New task: %s\n", text);
+    add_task(text);
     gtk_entry_set_text(GTK_ENTRY(entry), "");
 };
 
