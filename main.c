@@ -1,5 +1,6 @@
 #include "gtk/gtkcssprovider.h"
 #include <gtk/gtk.h>
+#include <stdio.h>
 #include <string.h>
 
 #define MAX_TASKS 100
@@ -16,6 +17,27 @@ typedef struct {
 
 Task tasks[MAX_TASKS];
 int task_count = 0;
+
+void save_tasks() {
+    FILE *f = fopen("tasks.txt", "w");
+    for (int i = 0; i < task_count; i++) {
+        fprintf(f, "%d|%s\n", tasks[i].done, tasks[i].text);
+    }
+    fclose(f);
+}
+
+void load_tasks() {
+    FILE *f = fopen("tasks.txt", "r");
+    while (fscanf(f, "%d|%255[^\n]\n", (int *)&tasks[task_count].done, tasks[task_count].text) == 2) {
+        task_count++;
+    }
+    fclose(f);
+}
+
+void clear() {
+    save_tasks();
+    gtk_main_quit();
+}
 
 void clear_task_list(GtkWidget *task_list) {
     GList *child = gtk_container_get_children(GTK_CONTAINER(task_list));
@@ -66,6 +88,7 @@ int main(int argc, char *argv[]) {
     GtkWidget *window;
 
     gtk_init(&argc, &argv);
+    load_tasks();
 
     window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_title(GTK_WINDOW(window), "Hello My C App");
@@ -95,13 +118,14 @@ int main(int argc, char *argv[]) {
     gtk_box_pack_start(GTK_BOX(vbox), entry, FALSE, FALSE, 10);
     gtk_box_pack_start(GTK_BOX(vbox), add_button, FALSE, FALSE, 10);
     gtk_box_pack_start(GTK_BOX(vbox), task_list, TRUE, TRUE, 0);
+    render_tasks(task_list);
 
     AddTaskContext *ctx = g_malloc(sizeof(AddTaskContext));
     ctx->entry = entry;
     ctx->task_list = task_list;
     
-    g_signal_connect(window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
     g_signal_connect(add_button, "clicked", G_CALLBACK(on_add_click), ctx);
+    g_signal_connect(window, "destroy", G_CALLBACK(clear), NULL);
 
     gtk_widget_show_all(window);
     gtk_main();
